@@ -1,0 +1,964 @@
+{
+  "components": {
+    "main": {
+      "samsungce.unavailableCapabilities": {
+        "unavailableCommands": {
+          "value": [
+            "thermostatCoolingSetpoint.setCoolingSetpoint",
+            "custom.spiMode.setSpiMode"
+          ],
+          "timestamp": "2026-06-08T11:01:27.505Z"
+        }
+      },
+      "relativeHumidityMeasurement": {
+        "humidity": {
+          "value": null
+        }
+      },
+      "custom.thermostatSetpointControl": {
+        "minimumSetpoint": {
+          "value": 16,
+          "unit": "C",
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        },
+        "maximumSetpoint": {
+          "value": 30,
+          "unit": "C",
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        }
+      },
+      "airConditionerMode": {
+        "availableAcModes": {
+          "value": [],
+          "timestamp": "2026-06-08T11:01:27.505Z"
+        },
+        "supportedAcModes": {
+          "value": [
+            "auto",
+            "cool",
+            "dry",
+            "fan"
+          ],
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        },
+        "airConditionerMode": {
+          "value": "cool",
+          "timestamp": "2026-06-08T07:57:15.161Z"
+        }
+      },
+      "custom.spiMode": {
+        "spiMode": {
+          "value": null
+        }
+      },
+      "custom.airConditionerOptionalMode": {
+        "supportedAcOptionalMode": {
+          "value": [
+            "off",
+            "sleep",
+            "quiet",
+            "speed"
+          ],
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        },
+        "acOptionalMode": {
+          "value": "off",
+          "timestamp": "2026-06-08T07:57:15.296Z"
+        }
+      },
+      "samsungce.airConditionerBeep": {
+        "beep": {
+          "value": "on",
+          "timestamp": "2026-06-08T07:57:15.161Z"
+        }
+      },
+      "ocf": {
+        "st": {
+          "value": null
+        },
+        "mndt": {
+          "value": null
+        },
+        "mnfv": {
+          "value": "ARA-WW-TP1-26-AR6X00MG_11260401",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "mnhw": {
+          "value": "Realtek",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "di": {
+          "value": "72af83e2-6c04-3ed3-16a1-c82a1a25234b",
+          "timestamp": "2026-06-08T10:53:41.399Z"
+        },
+        "mnsl": {
+          "value": "http://www.samsung.com",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "dmv": {
+          "value": "res.1.1.0,sh.1.1.0",
+          "timestamp": "2026-06-08T10:53:41.399Z"
+        },
+        "n": {
+          "value": "Samsung Room A/C",
+          "timestamp": "2026-06-08T10:53:41.399Z"
+        },
+        "mnmo": {
+          "value": "TP1X_DA-AC-RAC-01011_0000|10281241|60010521001911008E0041300040A800",
+          "timestamp": "2026-06-08T10:53:42.044Z"
+        },
+        "vid": {
+          "value": "DA-AC-RAC-01011",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "mnmn": {
+          "value": "Samsung Electronics",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "mnml": {
+          "value": "http://www.samsung.com",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "mnpv": {
+          "value": "SYSTEM 2.0",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "mnos": {
+          "value": "TizenRT 4.0",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "pi": {
+          "value": "72af83e2-6c04-3ed3-16a1-c82a1a25234b",
+          "timestamp": "2026-06-08T10:53:41.400Z"
+        },
+        "icv": {
+          "value": "core.1.1.0",
+          "timestamp": "2026-06-08T10:53:41.399Z"
+        }
+      },
+      "custom.disabledCapabilities": {
+        "disabledCapabilities": {
+          "value": [
+            "relativeHumidityMeasurement",
+            "custom.veryFineDustFilter",
+            "custom.deodorFilter",
+            "custom.electricHepaFilter",
+            "custom.periodicSensing",
+            "custom.doNotDisturbMode",
+            "samsungce.welcomeCooling",
+            "samsungce.powerSavingWhileAway",
+            "fanOscillationMode",
+            "samsungce.aiMotionWind",
+            "samsungce.sleepDataInteroperation",
+            "samsungce.openAutomatedDemandResponse2",
+            "samsungce.individualControlLock",
+            "airQualitySensor",
+            "samsungce.airQualityHealthConcern",
+            "dustSensor",
+            "odorSensor",
+            "veryFineDustSensor",
+            "custom.spiMode",
+            "audioNotification"
+          ],
+          "timestamp": "2026-06-07T07:46:47.679Z"
+        }
+      },
+      "samsungce.driverVersion": {
+        "versionNumber": {
+          "value": 26040101,
+          "timestamp": "2026-06-07T07:46:45.532Z"
+        }
+      },
+      "sec.diagnosticsInformation": {
+        "logType": {
+          "value": [
+            "errCode",
+            "dump"
+          ],
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "endpoint": {
+          "value": "SSM",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "minVersion": {
+          "value": "3.0",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "signinPermission": {
+          "value": null
+        },
+        "setupId": {
+          "value": "AR2",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "protocolType": {
+          "value": "ble_ocf",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "tsId": {
+          "value": "DA01",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "mnId": {
+          "value": "0AJT",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "dumpType": {
+          "value": "file",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        }
+      },
+      "fanOscillationMode": {
+        "supportedFanOscillationModes": {
+          "value": null
+        },
+        "availableFanOscillationModes": {
+          "value": null
+        },
+        "fanOscillationMode": {
+          "value": null
+        }
+      },
+      "custom.periodicSensing": {
+        "automaticExecutionSetting": {
+          "value": null
+        },
+        "automaticExecutionMode": {
+          "value": null
+        },
+        "supportedAutomaticExecutionSetting": {
+          "value": null
+        },
+        "supportedAutomaticExecutionMode": {
+          "value": null
+        },
+        "periodicSensing": {
+          "value": null
+        },
+        "periodicSensingInterval": {
+          "value": null
+        },
+        "lastSensingTime": {
+          "value": null
+        },
+        "lastSensingLevel": {
+          "value": null
+        },
+        "periodicSensingStatus": {
+          "value": null
+        }
+      },
+      "demandResponseLoadControl": {
+        "drlcStatus": {
+          "value": {
+            "drlcType": 1,
+            "drlcLevel": 0,
+            "start": "1970-01-01T00:00:00Z",
+            "duration": 0,
+            "override": false
+          },
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        }
+      },
+      "audioVolume": {
+        "volume": {
+          "value": 100,
+          "unit": "%",
+          "timestamp": "2026-06-08T07:57:15.161Z"
+        }
+      },
+      "powerConsumptionReport": {
+        "powerConsumption": {
+          "value": {
+            "energy": 5334,
+            "deltaEnergy": 0,
+            "power": 0,
+            "powerEnergy": 0.0,
+            "persistedEnergy": 5334,
+            "energySaved": 0,
+            "persistedSavedEnergy": 0,
+            "start": "2026-06-08T11:00:48Z",
+            "end": "2026-06-08T11:01:27Z"
+          },
+          "timestamp": "2026-06-08T11:01:27.705Z"
+        }
+      },
+      "custom.autoCleaningMode": {
+        "supportedAutoCleaningModes": {
+          "value": [
+            "on",
+            "off"
+          ],
+          "timestamp": "2026-06-08T07:57:15.169Z"
+        },
+        "timedCleanDuration": {
+          "value": null
+        },
+        "operatingState": {
+          "value": "autoClean",
+          "timestamp": "2026-06-08T11:01:27.853Z"
+        },
+        "timedCleanDurationRange": {
+          "value": null
+        },
+        "supportedOperatingStates": {
+          "value": [
+            "autoClean",
+            "ready"
+          ],
+          "timestamp": "2026-06-08T07:57:15.169Z"
+        },
+        "progress": {
+          "value": 3,
+          "unit": "%",
+          "timestamp": "2026-06-08T11:02:03.076Z"
+        },
+        "autoCleaningMode": {
+          "value": "on",
+          "timestamp": "2026-06-08T07:57:15.169Z"
+        }
+      },
+      "samsungce.individualControlLock": {
+        "lockState": {
+          "value": null
+        }
+      },
+      "audioNotification": {},
+      "execute": {
+        "data": {
+          "value": null
+        }
+      },
+      "samsungce.welcomeCooling": {
+        "latestRequestId": {
+          "value": null
+        },
+        "operatingState": {
+          "value": null
+        }
+      },
+      "sec.wifiConfiguration": {
+        "autoReconnection": {
+          "value": true,
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        },
+        "minVersion": {
+          "value": "1.0",
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        },
+        "supportedWiFiFreq": {
+          "value": [
+            "2.4G"
+          ],
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        },
+        "supportedAuthType": {
+          "value": [
+            "OPEN",
+            "WEP",
+            "WPA-PSK",
+            "WPA2-PSK",
+            "SAE"
+          ],
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        },
+        "protocolType": {
+          "value": [
+            "helper_hotspot",
+            "ble_ocf"
+          ],
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        }
+      },
+      "samsungce.softwareVersion": {
+        "versions": {
+          "value": [
+            {
+              "id": "0",
+              "swType": "Software",
+              "versionNumber": "02825A260401",
+              "description": "Version"
+            },
+            {
+              "id": "1",
+              "swType": "Firmware",
+              "versionNumber": "02812A25111800,FFFFFFFFFFFFFF",
+              "description": "Version"
+            },
+            {
+              "id": "2",
+              "swType": "Firmware",
+              "versionNumber": "02813A25101500,FFFFFFFFFFFFFF",
+              "description": "Version"
+            },
+            {
+              "id": "3",
+              "swType": "Firmware",
+              "versionNumber": "FFFFFFFFFFFFFF,FFFFFFFFFFFFFF",
+              "description": "Version"
+            }
+          ],
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        }
+      },
+      "samsungce.selfCheck": {
+        "result": {
+          "value": "checking",
+          "timestamp": "2026-06-08T07:57:15.680Z"
+        },
+        "supportedActions": {
+          "value": [
+            "start",
+            "cancel"
+          ],
+          "timestamp": "2026-06-08T07:57:15.680Z"
+        },
+        "progress": {
+          "value": 0,
+          "unit": "%",
+          "timestamp": "2026-06-08T07:57:15.680Z"
+        },
+        "errors": {
+          "value": [],
+          "timestamp": "2026-06-08T07:57:14.818Z"
+        },
+        "status": {
+          "value": "ready",
+          "timestamp": "2026-06-08T07:57:15.680Z"
+        }
+      },
+      "custom.dustFilter": {
+        "dustFilterUsageStep": {
+          "value": 1,
+          "timestamp": "2026-06-08T07:57:15.025Z"
+        },
+        "dustFilterUsage": {
+          "value": 5,
+          "timestamp": "2026-06-08T10:58:40.439Z"
+        },
+        "dustFilterLastResetDate": {
+          "value": null
+        },
+        "dustFilterStatus": {
+          "value": "normal",
+          "timestamp": "2026-06-08T07:57:15.025Z"
+        },
+        "dustFilterCapacity": {
+          "value": 180,
+          "unit": "Hour",
+          "timestamp": "2026-06-08T07:57:15.025Z"
+        },
+        "dustFilterResetType": {
+          "value": [
+            "replaceable",
+            "washable"
+          ],
+          "timestamp": "2026-06-08T07:57:15.025Z"
+        }
+      },
+      "custom.energyType": {
+        "energyType": {
+          "value": "2.0",
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        },
+        "energySavingSupport": {
+          "value": true,
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        },
+        "drMaxDuration": {
+          "value": 1440,
+          "unit": "min",
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        },
+        "energySavingLevel": {
+          "value": null
+        },
+        "energySavingInfo": {
+          "value": null
+        },
+        "supportedEnergySavingLevels": {
+          "value": null
+        },
+        "energySavingOperation": {
+          "value": false,
+          "timestamp": "2026-06-08T07:57:15.817Z"
+        },
+        "notificationTemplateID": {
+          "value": null
+        },
+        "energySavingOperationSupport": {
+          "value": true,
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        }
+      },
+      "bypassable": {
+        "bypassStatus": {
+          "value": "bypassed",
+          "timestamp": "2026-06-07T07:46:45.532Z"
+        }
+      },
+      "samsungce.airQualityHealthConcern": {
+        "supportedAirQualityHealthConcerns": {
+          "value": [
+            "good",
+            "normal",
+            "poor",
+            "veryPoor"
+          ],
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        },
+        "airQualityHealthConcern": {
+          "value": null
+        }
+      },
+      "samsungce.softwareUpdate": {
+        "targetModule": {
+          "value": {},
+          "timestamp": "2026-06-08T07:57:15.544Z"
+        },
+        "otnDUID": {
+          "value": "XTCEUXS5EL2GW",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "lastUpdatedDate": {
+          "value": null
+        },
+        "availableModules": {
+          "value": [],
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        },
+        "newVersionAvailable": {
+          "value": false,
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "operatingState": {
+          "value": "none",
+          "timestamp": "2026-06-08T07:57:15.544Z"
+        },
+        "progress": {
+          "value": 0,
+          "unit": "%",
+          "timestamp": "2026-06-08T07:57:15.544Z"
+        }
+      },
+      "veryFineDustSensor": {
+        "veryFineDustLevel": {
+          "value": null
+        }
+      },
+      "custom.veryFineDustFilter": {
+        "veryFineDustFilterStatus": {
+          "value": null
+        },
+        "veryFineDustFilterResetType": {
+          "value": null
+        },
+        "veryFineDustFilterUsage": {
+          "value": null
+        },
+        "veryFineDustFilterLastResetDate": {
+          "value": null
+        },
+        "veryFineDustFilterUsageStep": {
+          "value": null
+        },
+        "veryFineDustFilterCapacity": {
+          "value": null
+        }
+      },
+      "samsungce.silentAction": {},
+      "samsungce.openAutomatedDemandResponse2": {
+        "operatingState": {
+          "value": null
+        },
+        "override": {
+          "value": null
+        },
+        "event": {
+          "value": null
+        }
+      },
+      "custom.airConditionerOdorController": {
+        "airConditionerOdorControllerProgress": {
+          "value": 0,
+          "timestamp": "2026-06-08T07:57:15.161Z"
+        },
+        "airConditionerOdorControllerState": {
+          "value": "off",
+          "timestamp": "2026-06-08T07:57:15.161Z"
+        }
+      },
+      "samsungce.aiMotionWind": {
+        "mode": {
+          "value": null
+        },
+        "availableModes": {
+          "value": [],
+          "timestamp": "2026-06-08T07:57:15.915Z"
+        },
+        "supportedModes": {
+          "value": null
+        }
+      },
+      "samsungce.powerSavingWhileAway": {
+        "switchToSaverMode": {
+          "value": null
+        },
+        "supportedPowerSavings": {
+          "value": null
+        },
+        "supportedSaverModes": {
+          "value": null
+        },
+        "supportedSwitchToSaverModes": {
+          "value": null
+        },
+        "detectionMethod": {
+          "value": null
+        },
+        "saverMode": {
+          "value": null
+        },
+        "powerSaving": {
+          "value": null
+        }
+      },
+      "samsungce.deviceIdentification": {
+        "micomAssayCode": {
+          "value": "10281241",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "modelName": {
+          "value": null
+        },
+        "serialNumber": {
+          "value": null
+        },
+        "serialNumberExtra": {
+          "value": null
+        },
+        "releaseCountry": {
+          "value": null
+        },
+        "modelClassificationCode": {
+          "value": "60010521001911008E0041300040A800",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "description": {
+          "value": "TP1X_DA-AC-RAC-01011_0000",
+          "timestamp": "2026-06-08T07:57:14.950Z"
+        },
+        "releaseYear": {
+          "value": 25,
+          "timestamp": "2026-06-07T07:46:45.675Z"
+        },
+        "binaryId": {
+          "value": "TP1X_DA-AC-RAC-01011_0000",
+          "timestamp": "2026-06-08T10:53:42.044Z"
+        }
+      },
+      "airQualitySensor": {
+        "airQuality": {
+          "value": null
+        }
+      },
+      "switch": {
+        "switch": {
+          "value": "off",
+          "timestamp": "2026-06-08T11:01:27.366Z"
+        }
+      },
+      "samsungce.quickControl": {
+        "version": {
+          "value": "1.0",
+          "timestamp": "2026-06-08T07:57:15.859Z"
+        }
+      },
+      "custom.airConditionerTropicalNightMode": {
+        "acTropicalNightModeLevel": {
+          "value": 0,
+          "timestamp": "2026-06-08T07:57:15.161Z"
+        }
+      },
+      "samsungce.airConditionerAirFlowDirection": {
+        "supportedHorizontalAngleSteps": {
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "supportedVerticalDirections": {
+          "value": [
+            "swing",
+            "fixed"
+          ],
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "horizontalDirection": {
+          "value": "swing",
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "supportedHorizontalDirections": {
+          "value": [
+            "swing",
+            "fixed"
+          ],
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "supportedVerticalAngleSteps": {
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "horizontalAngleStep": {
+          "value": "3",
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "verticalDirection": {
+          "value": "swing",
+          "timestamp": "2026-06-08T08:10:24.119Z"
+        },
+        "verticalAngleStep": {
+          "value": "4",
+          "timestamp": "2026-06-08T07:58:18.110Z"
+        },
+        "horizontalSwingRange": {
+          "value": "all",
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        },
+        "supportedHorizontalSwingRanges": {
+          "value": [
+            "all",
+            "left",
+            "right"
+          ],
+          "timestamp": "2026-06-08T07:57:15.742Z"
+        }
+      },
+      "airConditionerFanMode": {
+        "fanMode": {
+          "value": "auto",
+          "timestamp": "2026-06-08T10:25:05.009Z"
+        },
+        "supportedAcFanModes": {
+          "value": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "turbo"
+          ],
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        },
+        "availableAcFanModes": {
+          "value": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "turbo"
+          ],
+          "timestamp": "2026-06-08T07:57:15.915Z"
+        }
+      },
+      "samsungce.dustFilterAlarm": {
+        "alarmThreshold": {
+          "value": 180,
+          "unit": "Hour",
+          "timestamp": "2026-06-08T07:57:15.025Z"
+        },
+        "supportedAlarmThresholds": {
+          "value": [
+            180,
+            300,
+            500,
+            700
+          ],
+          "unit": "Hour",
+          "timestamp": "2026-06-08T07:58:24.781Z"
+        }
+      },
+      "custom.electricHepaFilter": {
+        "electricHepaFilterCapacity": {
+          "value": null
+        },
+        "electricHepaFilterUsageStep": {
+          "value": null
+        },
+        "electricHepaFilterLastResetDate": {
+          "value": null
+        },
+        "electricHepaFilterStatus": {
+          "value": null
+        },
+        "electricHepaFilterUsage": {
+          "value": null
+        },
+        "electricHepaFilterResetType": {
+          "value": null
+        }
+      },
+      "samsungce.airConditionerLighting": {
+        "supportedLightingLevels": {
+          "value": [
+            "on",
+            "off"
+          ],
+          "timestamp": "2026-06-08T07:57:14.953Z"
+        },
+        "lighting": {
+          "value": "on",
+          "timestamp": "2026-06-08T07:57:14.953Z"
+        }
+      },
+      "samsungce.buttonDisplayCondition": {
+        "switch": {
+          "value": "enabled",
+          "timestamp": "2026-06-08T07:57:15.426Z"
+        }
+      },
+      "temperatureMeasurement": {
+        "temperatureRange": {
+          "value": null
+        },
+        "temperature": {
+          "value": 28,
+          "unit": "C",
+          "timestamp": "2026-06-08T10:38:35.676Z"
+        }
+      },
+      "dustSensor": {
+        "dustLevel": {
+          "value": null
+        },
+        "fineDustLevel": {
+          "value": null
+        }
+      },
+      "sec.calmConnectionCare": {
+        "role": {
+          "value": [
+            "things"
+          ],
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        },
+        "protocols": {
+          "value": null
+        },
+        "version": {
+          "value": "1.0",
+          "timestamp": "2026-06-08T07:57:14.738Z"
+        }
+      },
+      "custom.deviceReportStateConfiguration": {
+        "reportStateRealtimePeriod": {
+          "value": "disabled",
+          "timestamp": "2026-06-08T07:57:15.506Z"
+        },
+        "reportStateRealtime": {
+          "value": {
+            "state": "disabled"
+          },
+          "timestamp": "2026-06-08T07:57:15.506Z"
+        },
+        "reportStatePeriod": {
+          "value": "enabled",
+          "timestamp": "2026-06-08T07:57:15.506Z"
+        }
+      },
+      "thermostatCoolingSetpoint": {
+        "coolingSetpointRange": {
+          "value": {
+            "minimum": 16,
+            "maximum": 30,
+            "step": 1
+          },
+          "unit": "C",
+          "timestamp": "2026-06-08T07:57:15.915Z"
+        },
+        "coolingSetpoint": {
+          "value": 27,
+          "unit": "C",
+          "timestamp": "2026-06-08T10:28:42.884Z"
+        }
+      },
+      "samsungce.alwaysOnSensing": {
+        "origins": {
+          "value": [
+            "devicePlugin"
+          ],
+          "timestamp": "2026-06-08T07:57:15.023Z"
+        },
+        "alwaysOn": {
+          "value": "on",
+          "timestamp": "2026-06-08T07:57:15.023Z"
+        }
+      },
+      "refresh": {},
+      "samsungce.sleepDataInteroperation": {
+        "sleepStatus": {
+          "value": null
+        },
+        "sleepData": {
+          "value": null
+        },
+        "maxDevices": {
+          "value": null
+        },
+        "connectedDevices": {
+          "value": null
+        },
+        "enabled": {
+          "value": null
+        }
+      },
+      "odorSensor": {
+        "odorLevel": {
+          "value": null
+        }
+      },
+      "custom.deodorFilter": {
+        "deodorFilterCapacity": {
+          "value": null
+        },
+        "deodorFilterLastResetDate": {
+          "value": null
+        },
+        "deodorFilterStatus": {
+          "value": null
+        },
+        "deodorFilterResetType": {
+          "value": null
+        },
+        "deodorFilterUsage": {
+          "value": null
+        },
+        "deodorFilterUsageStep": {
+          "value": null
+        }
+      },
+      "custom.doNotDisturbMode": {
+        "doNotDisturb": {
+          "value": null
+        },
+        "startTime": {
+          "value": null
+        },
+        "endTime": {
+          "value": null
+        }
+      }
+    }
+  }
+}

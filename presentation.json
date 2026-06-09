@@ -1,0 +1,1734 @@
+{
+  "mnmn": "Samsung Electronics",
+  "vid": "DA-AC-RAC-01011",
+  "version": "0.1.0_G",
+  "icons": [
+    {
+      "group": "main",
+      "iconUrl": "icon://room_a_c",
+      "runningConditions": [
+        {
+          "component": "main",
+          "capability": "switch",
+          "version": 1,
+          "value": "switch.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "on"
+        }
+      ],
+      "badge": [
+        {
+          "iconUrl": "badge://sw_updatable",
+          "visibleConditions": [
+            {
+              "component": "main",
+              "capability": "samsungce.softwareUpdate",
+              "version": 1,
+              "value": "newVersionAvailable.value",
+              "valueType": "boolean",
+              "operator": "EQUALS",
+              "operand": "true"
+            }
+          ]
+        }
+      ],
+      "productKeys": []
+    }
+  ],
+  "dashboard": {
+    "states": [
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_PREPARING}}",
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "preparing",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_IN_PROGRESS}}",
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "inprogress",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_COMPLETE}}",
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "completed",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_CHECKING}}",
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "checking",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_REBOOTING}}",
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "rebooting",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_SWAP_REBOOTING}}",
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "swapRebooting",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{newVersionAvailable.value}}",
+        "alternatives": [
+          {
+            "key": "true",
+            "value": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_AVAILABLE}}",
+            "type": "active"
+          }
+        ],
+        "capability": "samsungce.softwareUpdate",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.softwareUpdate",
+          "version": 1,
+          "value": "newVersionAvailable.value",
+          "valueType": "boolean",
+          "operator": "EQUALS",
+          "operand": "true",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DEVICE_CARD_UNDER_CENTRAL_CONTROL}}",
+        "alternatives": [
+          {
+            "key": "on",
+            "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_ON",
+            "type": "active"
+          },
+          {
+            "key": "off",
+            "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_OFF",
+            "type": "inactive"
+          }
+        ],
+        "capability": "switch",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.individualControlLock",
+          "version": 1,
+          "value": "lockState.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "locked",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{switch.value}}",
+        "alternatives": [
+          {
+            "key": "on",
+            "value": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DEVICE_CARD_CLEANING}}",
+            "type": "active"
+          },
+          {
+            "key": "off",
+            "value": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DEVICE_CARD_CLEANING}}",
+            "type": "inactive"
+          }
+        ],
+        "capability": "switch",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "custom.autoCleaningMode",
+          "version": 1,
+          "value": "operatingState.value",
+          "valueType": "string",
+          "operator": "DOES_NOT_EQUAL",
+          "operand": "ready",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{switch.value}}",
+        "alternatives": [
+          {
+            "key": "on",
+            "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_ON",
+            "type": "active"
+          },
+          {
+            "key": "off",
+            "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_OFF",
+            "type": "inactive"
+          }
+        ],
+        "capability": "switch",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "switch",
+          "version": 1,
+          "value": "switch.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "off",
+          "isOffline": false
+        },
+        "composite": false,
+        "group": "main",
+        "transient": false
+      },
+      {
+        "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_CURRENT}} {{temperature.value}}{{temperature.unit}}",
+        "alternatives": [
+          {
+            "key": "C",
+            "value": "\u00b0C",
+            "type": "active"
+          },
+          {
+            "key": "K",
+            "value": "\u00b0K",
+            "type": "active"
+          },
+          {
+            "key": "F",
+            "value": "\u00b0F",
+            "type": "active"
+          }
+        ],
+        "capability": "temperatureMeasurement",
+        "version": 1,
+        "component": "main",
+        "composite": false,
+        "group": "main",
+        "transient": false
+      }
+    ],
+    "actions": [
+      {
+        "displayType": "standbyPowerSwitch",
+        "standbyPowerSwitch": {
+          "command": {
+            "on": "on",
+            "off": "off"
+          },
+          "state": {
+            "value": "switch.value",
+            "on": "on",
+            "off": "off"
+          }
+        },
+        "group": "main",
+        "capability": "switch",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "samsungce.buttonDisplayCondition",
+          "version": 1,
+          "value": "switch.value",
+          "valueType": "string",
+          "operator": "EQUALS",
+          "operand": "enabled"
+        }
+      },
+      {
+        "displayType": "standbyPowerSwitch",
+        "standbyPowerSwitch": {
+          "command": {
+            "on": "on",
+            "off": "off"
+          },
+          "state": {
+            "value": "switch.value",
+            "on": "on",
+            "off": "off"
+          }
+        },
+        "group": "main",
+        "capability": "switch",
+        "version": 1,
+        "component": "main",
+        "visibleCondition": {
+          "component": "main",
+          "capability": "custom.disabledCapabilities",
+          "version": 1,
+          "value": "disabledCapabilities.value",
+          "valueType": "array",
+          "operator": "CONTAINS",
+          "operand": "samsungce.buttonDisplayCondition"
+        }
+      }
+    ],
+    "basicPlus": [
+      {
+        "displayType": "panel",
+        "panel": {
+          "items": [
+            {
+              "capability": "airConditionerMode",
+              "version": 1,
+              "component": "main",
+              "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_BASIC_PLUS_MODE}}",
+              "displayType": "list",
+              "list": {
+                "command": {
+                  "name": "setAirConditionerMode",
+                  "alternatives": [
+                    {
+                      "key": "aIComfort",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AICOMFORT",
+                      "type": "active"
+                    },
+                    {
+                      "key": "auto",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AUTO",
+                      "type": "active"
+                    },
+                    {
+                      "key": "cool",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_COOL",
+                      "type": "active"
+                    },
+                    {
+                      "key": "dry",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_DRY",
+                      "type": "active"
+                    },
+                    {
+                      "key": "wind",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WIND",
+                      "type": "active"
+                    },
+                    {
+                      "key": "heat",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_HEAT",
+                      "type": "active"
+                    },
+                    {
+                      "key": "fan",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_FAN",
+                      "type": "active"
+                    },
+                    {
+                      "key": "warm",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WARM",
+                      "type": "active"
+                    }
+                  ],
+                  "argumentType": "string",
+                  "supportedValues": "availableAcModes.value"
+                },
+                "state": {
+                  "value": "airConditionerMode.value",
+                  "valueType": "string",
+                  "alternatives": [
+                    {
+                      "key": "aIComfort",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AICOMFORT",
+                      "type": "active"
+                    },
+                    {
+                      "key": "auto",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AUTO",
+                      "type": "active"
+                    },
+                    {
+                      "key": "cool",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_COOL",
+                      "type": "active"
+                    },
+                    {
+                      "key": "dry",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_DRY",
+                      "type": "active"
+                    },
+                    {
+                      "key": "wind",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WIND",
+                      "type": "active"
+                    },
+                    {
+                      "key": "heat",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_HEAT",
+                      "type": "active"
+                    },
+                    {
+                      "key": "fan",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_FAN",
+                      "type": "active"
+                    },
+                    {
+                      "key": "warm",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WARM",
+                      "type": "active"
+                    }
+                  ]
+                },
+                "size": "4x1"
+              },
+              "operator": "AND",
+              "visibleConditions": [
+                {
+                  "component": "main",
+                  "capability": "switch",
+                  "version": 1,
+                  "value": "switch.value",
+                  "valueType": "string",
+                  "operator": "EQUALS",
+                  "operand": "on"
+                },
+                {
+                  "component": "main",
+                  "capability": "samsungce.unavailableCapabilities",
+                  "version": 1,
+                  "value": "unavailableCommands.value",
+                  "valueType": "array",
+                  "operator": "DOES_NOT_CONTAIN",
+                  "operand": "airConditionerMode.setAirConditionerMode"
+                }
+              ],
+              "hideOnUnmatch": false
+            },
+            {
+              "capability": "thermostatCoolingSetpoint",
+              "version": 1,
+              "component": "main",
+              "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_BASIC_PLUS_TEMPERATURE}}",
+              "displayType": "stepper",
+              "stepper": {
+                "command": {
+                  "name": "setCoolingSetpoint",
+                  "argumentType": "number"
+                },
+                "step": 1,
+                "range": [
+                  0.0,
+                  40.0
+                ],
+                "supportedValues": "coolingSetpointRange.value",
+                "state": {
+                  "value": "coolingSetpoint.value",
+                  "unit": "coolingSetpoint.unit",
+                  "valueType": "number",
+                  "label": "{{coolingSetpoint.value}} {{coolingSetpoint.unit}}",
+                  "alternatives": [
+                    {
+                      "key": "C",
+                      "value": "\u00b0C",
+                      "type": "active"
+                    },
+                    {
+                      "key": "K",
+                      "value": "\u00b0K",
+                      "type": "active"
+                    },
+                    {
+                      "key": "F",
+                      "value": "\u00b0F",
+                      "type": "active"
+                    }
+                  ]
+                },
+                "size": "2x1"
+              },
+              "operator": "AND",
+              "visibleConditions": [
+                {
+                  "component": "main",
+                  "capability": "switch",
+                  "version": 1,
+                  "value": "switch.value",
+                  "valueType": "string",
+                  "operator": "EQUALS",
+                  "operand": "on"
+                },
+                {
+                  "component": "main",
+                  "capability": "samsungce.unavailableCapabilities",
+                  "version": 1,
+                  "value": "unavailableCommands.value",
+                  "valueType": "array",
+                  "operator": "DOES_NOT_CONTAIN",
+                  "operand": "thermostatCoolingSetpoint.setCoolingSetpoint"
+                }
+              ],
+              "hideOnUnmatch": false
+            },
+            {
+              "capability": "airConditionerFanMode",
+              "version": 1,
+              "component": "main",
+              "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_BASIC_PLUS_WIND_STRENGTH}}",
+              "displayType": "list",
+              "list": {
+                "command": {
+                  "name": "setFanMode",
+                  "alternatives": [
+                    {
+                      "key": "auto",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_AUTO",
+                      "type": "active"
+                    },
+                    {
+                      "key": "low",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_LOW",
+                      "type": "active"
+                    },
+                    {
+                      "key": "medium",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_MEDIUM",
+                      "type": "active"
+                    },
+                    {
+                      "key": "high",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_HIGH",
+                      "type": "active"
+                    },
+                    {
+                      "key": "turbo",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_TURBO",
+                      "type": "active"
+                    },
+                    {
+                      "key": "1",
+                      "value": "1",
+                      "type": "active"
+                    },
+                    {
+                      "key": "2",
+                      "value": "2",
+                      "type": "active"
+                    },
+                    {
+                      "key": "3",
+                      "value": "3",
+                      "type": "active"
+                    },
+                    {
+                      "key": "4",
+                      "value": "4",
+                      "type": "active"
+                    },
+                    {
+                      "key": "5",
+                      "value": "5",
+                      "type": "active"
+                    },
+                    {
+                      "key": "max",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_MAX",
+                      "type": "active"
+                    }
+                  ],
+                  "argumentType": "string",
+                  "supportedValues": "availableAcFanModes.value"
+                },
+                "state": {
+                  "value": "fanMode.value",
+                  "valueType": "string",
+                  "alternatives": [
+                    {
+                      "key": "auto",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_AUTO",
+                      "type": "active"
+                    },
+                    {
+                      "key": "low",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_LOW",
+                      "type": "active"
+                    },
+                    {
+                      "key": "medium",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_MEDIUM",
+                      "type": "active"
+                    },
+                    {
+                      "key": "high",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_HIGH",
+                      "type": "active"
+                    },
+                    {
+                      "key": "turbo",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_TURBO",
+                      "type": "active"
+                    },
+                    {
+                      "key": "1",
+                      "value": "1",
+                      "type": "active"
+                    },
+                    {
+                      "key": "2",
+                      "value": "2",
+                      "type": "active"
+                    },
+                    {
+                      "key": "3",
+                      "value": "3",
+                      "type": "active"
+                    },
+                    {
+                      "key": "4",
+                      "value": "4",
+                      "type": "active"
+                    },
+                    {
+                      "key": "5",
+                      "value": "5",
+                      "type": "active"
+                    },
+                    {
+                      "key": "max",
+                      "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_MAX",
+                      "type": "active"
+                    }
+                  ]
+                },
+                "size": "2x1"
+              },
+              "operator": "AND",
+              "visibleConditions": [
+                {
+                  "component": "main",
+                  "capability": "switch",
+                  "version": 1,
+                  "value": "switch.value",
+                  "valueType": "string",
+                  "operator": "EQUALS",
+                  "operand": "on"
+                },
+                {
+                  "component": "main",
+                  "capability": "samsungce.unavailableCapabilities",
+                  "version": 1,
+                  "value": "unavailableCommands.value",
+                  "valueType": "array",
+                  "operator": "DOES_NOT_CONTAIN",
+                  "operand": "airConditionerFanMode.setFanMode"
+                }
+              ],
+              "hideOnUnmatch": false
+            }
+          ],
+          "operator": "OR",
+          "visibleConditions": [],
+          "hideDashboardActions": false
+        }
+      }
+    ]
+  },
+  "automation": {
+    "conditions": [
+      {
+        "capability": "switch",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "on",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_ON",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_OFF",
+              "type": "inactive"
+            }
+          ],
+          "value": "switch.value",
+          "multiSelectable": false
+        },
+        "emphasis": true,
+        "exclusion": [],
+        "component": "main"
+      },
+      {
+        "capability": "temperatureMeasurement",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.TEMPERATUREMEASUREMENT_DEFAULT",
+        "displayType": "numberField",
+        "numberField": {
+          "value": "temperature.value",
+          "valueType": "number",
+          "unit": "temperature.unit",
+          "range": [
+            0.0,
+            40.0
+          ],
+          "supportedValues": "temperatureRange.value"
+        },
+        "exclusion": [],
+        "component": "main"
+      },
+      {
+        "capability": "airConditionerMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "auto",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AUTO",
+              "type": "active"
+            },
+            {
+              "key": "cool",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_COOL",
+              "type": "active"
+            },
+            {
+              "key": "dry",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_DRY",
+              "type": "active"
+            },
+            {
+              "key": "wind",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WIND",
+              "type": "active"
+            },
+            {
+              "key": "heat",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_HEAT",
+              "type": "active"
+            },
+            {
+              "key": "fan",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_FAN",
+              "type": "active"
+            },
+            {
+              "key": "aIComfort",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AICOMFORT",
+              "type": "active"
+            }
+          ],
+          "supportedValues": "supportedAcModes.value",
+          "value": "airConditionerMode.value",
+          "valueType": "string",
+          "multiSelectable": false
+        },
+        "exclusion": [],
+        "component": "main"
+      },
+      {
+        "capability": "airConditionerFanMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "auto",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_AUTO",
+              "type": "active"
+            },
+            {
+              "key": "low",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_LOW",
+              "type": "active"
+            },
+            {
+              "key": "medium",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_MEDIUM",
+              "type": "active"
+            },
+            {
+              "key": "high",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_HIGH",
+              "type": "active"
+            },
+            {
+              "key": "turbo",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_TURBO",
+              "type": "active"
+            },
+            {
+              "key": "1",
+              "value": "1",
+              "type": "active"
+            },
+            {
+              "key": "2",
+              "value": "2",
+              "type": "active"
+            },
+            {
+              "key": "3",
+              "value": "3",
+              "type": "active"
+            },
+            {
+              "key": "4",
+              "value": "4",
+              "type": "active"
+            },
+            {
+              "key": "5",
+              "value": "5",
+              "type": "active"
+            },
+            {
+              "key": "max",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_MAX",
+              "type": "active"
+            }
+          ],
+          "supportedValues": "supportedAcFanModes.value",
+          "value": "fanMode.value",
+          "valueType": "string",
+          "multiSelectable": false
+        },
+        "exclusion": [],
+        "component": "main"
+      },
+      {
+        "capability": "custom.airConditionerOptionalMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "windFree",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_WINDFREE",
+              "type": "active"
+            },
+            {
+              "key": "sleep",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_SLEEP",
+              "type": "active"
+            },
+            {
+              "key": "windFreeSleep",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_WINDFREESLEEP",
+              "type": "active"
+            },
+            {
+              "key": "speed",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_SPEED",
+              "type": "active"
+            },
+            {
+              "key": "quiet",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_QUIET",
+              "type": "active"
+            },
+            {
+              "key": "dryComfort",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_DRYCOMFORT",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_OFF",
+              "type": "active"
+            }
+          ],
+          "supportedValues": "supportedAcOptionalMode.value",
+          "value": "acOptionalMode.value",
+          "valueType": "string",
+          "multiSelectable": false
+        },
+        "exclusion": [],
+        "component": "main"
+      },
+      {
+        "capability": "samsungce.airQualityHealthConcern",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT",
+        "displayType": "enumSlider",
+        "enumSlider": {
+          "alternatives": [
+            {
+              "key": "veryPoor",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_VERYPOOR",
+              "type": "active"
+            },
+            {
+              "key": "poor",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_POOR",
+              "type": "active"
+            },
+            {
+              "key": "normal",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_NORMAL",
+              "type": "active"
+            },
+            {
+              "key": "good",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_GOOD",
+              "type": "active"
+            }
+          ],
+          "value": "airQualityHealthConcern.value",
+          "supportedOperators": []
+        },
+        "exclusion": [],
+        "component": "main"
+      }
+    ],
+    "actions": [
+      {
+        "capability": "switch",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "on",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_COMMANDS_ON",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_COMMANDS_OFF",
+              "type": "inactive"
+            }
+          ]
+        },
+        "emphasis": true,
+        "component": "main",
+        "exclusion": [
+          {
+            "value": "off",
+            "exclude": [
+              {
+                "component": "main",
+                "capability": "thermostatCoolingSetpoint",
+                "version": 1
+              },
+              {
+                "component": "main",
+                "capability": "airConditionerMode",
+                "version": 1
+              },
+              {
+                "component": "main",
+                "capability": "airConditionerFanMode",
+                "version": 1
+              },
+              {
+                "component": "main",
+                "capability": "custom.spiMode",
+                "version": 1
+              },
+              {
+                "component": "main",
+                "capability": "custom.airConditionerOptionalMode",
+                "version": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "capability": "thermostatCoolingSetpoint",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.THERMOSTATCOOLINGSETPOINT_DEFAULT_COMMANDS_SETCOOLINGSETPOINT",
+        "displayType": "numberField",
+        "numberField": {
+          "command": "setCoolingSetpoint",
+          "argumentType": "number",
+          "unit": "coolingSetpoint.unit",
+          "range": [
+            16.0,
+            30.0
+          ],
+          "supportedValues": "coolingSetpointRange.value"
+        },
+        "component": "main",
+        "exclusion": []
+      },
+      {
+        "capability": "airConditionerMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "auto",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_AUTO",
+              "type": "active"
+            },
+            {
+              "key": "cool",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_COOL",
+              "type": "active"
+            },
+            {
+              "key": "dry",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_DRY",
+              "type": "active"
+            },
+            {
+              "key": "wind",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_WIND",
+              "type": "active"
+            },
+            {
+              "key": "heat",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_HEAT",
+              "type": "active"
+            },
+            {
+              "key": "fan",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_FAN",
+              "type": "active"
+            },
+            {
+              "key": "aIComfort",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_AICOMFORT",
+              "type": "active"
+            }
+          ],
+          "supportedValues": "supportedAcModes.value",
+          "command": "setAirConditionerMode",
+          "argumentType": "string"
+        },
+        "component": "main",
+        "exclusion": [
+          {
+            "value": "auto",
+            "exclude": [
+              {
+                "component": "main",
+                "capability": "airConditionerFanMode",
+                "version": 1
+              }
+            ]
+          },
+          {
+            "value": "aIComfort",
+            "exclude": [
+              {
+                "component": "main",
+                "capability": "airConditionerFanMode",
+                "version": 1
+              }
+            ]
+          },
+          {
+            "value": "dry",
+            "exclude": [
+              {
+                "component": "main",
+                "capability": "airConditionerFanMode",
+                "version": 1
+              }
+            ]
+          },
+          {
+            "value": "wind",
+            "exclude": [
+              {
+                "component": "main",
+                "capability": "thermostatCoolingSetpoint",
+                "version": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "capability": "airConditionerFanMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "auto",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_AUTO",
+              "type": "active"
+            },
+            {
+              "key": "low",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_LOW",
+              "type": "active"
+            },
+            {
+              "key": "medium",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_MEDIUM",
+              "type": "active"
+            },
+            {
+              "key": "high",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_HIGH",
+              "type": "active"
+            },
+            {
+              "key": "turbo",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_TURBO",
+              "type": "active"
+            },
+            {
+              "key": "1",
+              "value": "1",
+              "type": "active"
+            },
+            {
+              "key": "2",
+              "value": "2",
+              "type": "active"
+            },
+            {
+              "key": "3",
+              "value": "3",
+              "type": "active"
+            },
+            {
+              "key": "4",
+              "value": "4",
+              "type": "active"
+            },
+            {
+              "key": "5",
+              "value": "5",
+              "type": "active"
+            },
+            {
+              "key": "max",
+              "value": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_MAX",
+              "type": "active"
+            }
+          ],
+          "supportedValues": "supportedAcFanModes.value",
+          "command": "setFanMode",
+          "argumentType": "string"
+        },
+        "component": "main",
+        "exclusion": []
+      },
+      {
+        "capability": "custom.spiMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.CUSTOM.SPIMODE_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "on",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.SPIMODE_DEFAULT_COMMANDS_SETSPIMODE_MODE_ON",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.SPIMODE_DEFAULT_COMMANDS_SETSPIMODE_MODE_OFF",
+              "type": "active"
+            }
+          ],
+          "command": "setSpiMode"
+        },
+        "component": "main",
+        "exclusion": []
+      },
+      {
+        "capability": "custom.airConditionerOptionalMode",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "windFree",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_WINDFREE",
+              "type": "active"
+            },
+            {
+              "key": "sleep",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_SLEEP",
+              "type": "active"
+            },
+            {
+              "key": "windFreeSleep",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_WINDFREESLEEP",
+              "type": "active"
+            },
+            {
+              "key": "speed",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_SPEED",
+              "type": "active"
+            },
+            {
+              "key": "quiet",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_QUIET",
+              "type": "active"
+            },
+            {
+              "key": "dryComfort",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_DRYCOMFORT",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_OFF",
+              "type": "active"
+            }
+          ],
+          "supportedValues": "supportedAcOptionalMode.value",
+          "command": "setAcOptionalMode",
+          "argumentType": "string"
+        },
+        "component": "main",
+        "exclusion": []
+      },
+      {
+        "capability": "samsungce.airConditionerBeep",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERBEEP_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "on",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERBEEP_DEFAULT_COMMANDS_ON",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERBEEP_DEFAULT_COMMANDS_OFF",
+              "type": "inactive"
+            }
+          ]
+        },
+        "component": "main",
+        "exclusion": []
+      },
+      {
+        "capability": "samsungce.airConditionerLighting",
+        "version": 1,
+        "label": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERLIGHTING_DEFAULT",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "on",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERLIGHTING_DEFAULT_COMMANDS_ON",
+              "type": "active"
+            },
+            {
+              "key": "off",
+              "value": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERLIGHTING_DEFAULT_COMMANDS_OFF",
+              "type": "inactive"
+            }
+          ]
+        },
+        "component": "main",
+        "exclusion": []
+      }
+    ],
+    "descriptions": {
+      "conditions": [
+        {
+          "operator": "AND",
+          "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DESCRIPTION_TEMPERATURE}}",
+          "visibleConditions": [
+            {
+              "component": "main",
+              "capability": "custom.disabledCapabilities",
+              "version": 1,
+              "value": "disabledCapabilities.value",
+              "valueType": "array",
+              "operator": "DOES_NOT_CONTAIN",
+              "operand": "samsungce.alwaysOnSensing"
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "label": "{{___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DESCRIPTION_AIR_QUALITY}}",
+          "visibleConditions": [
+            {
+              "component": "main",
+              "capability": "custom.disabledCapabilities",
+              "version": 1,
+              "value": "disabledCapabilities.value",
+              "valueType": "array",
+              "operator": "DOES_NOT_CONTAIN",
+              "operand": "custom.periodicSensing"
+            }
+          ]
+        }
+      ],
+      "actions": []
+    }
+  },
+  "dpInfo": [
+    {
+      "os": "android",
+      "dpUri": "plugin://com.samsung.android.plugin.airconditioner.rac.v3",
+      "arguments": [
+        {
+          "key": "int_hub",
+          "value": "wwst://com.samsung.da.plugin.rac"
+        }
+      ]
+    },
+    {
+      "os": "tizen",
+      "dpUri": "plugin://com.samsung.ios.plugin.airconditioner.rac.v3/assets/files/App/index.html",
+      "serverDpUri": "{SERVER_URL}/plugin_rac/v1/index.html",
+      "arguments": [
+        {
+          "key": "web_alt",
+          "value": "wwst://com.samsung.da.plugin.rac"
+        }
+      ]
+    },
+    {
+      "os": "ios",
+      "dpUri": "plugin://com.samsung.ios.plugin.airconditioner.rac.v3/assets/files/App/index.html",
+      "arguments": [
+        {
+          "key": "int_hub",
+          "value": "wwst://com.samsung.da.plugin.rac"
+        }
+      ]
+    }
+  ],
+  "language": [
+    {
+      "locale": "en",
+      "poCodes": [
+        {
+          "label": "Low",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_LOW"
+        },
+        {
+          "label": "Auto",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_AUTO"
+        },
+        {
+          "label": "Low",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_LOW"
+        },
+        {
+          "label": "MAX",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_MAX"
+        },
+        {
+          "label": "MAX",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_MAX"
+        },
+        {
+          "label": "High",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_HIGH"
+        },
+        {
+          "label": "Turbo",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_TURBO"
+        },
+        {
+          "label": "Fan speed",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT"
+        },
+        {
+          "label": "Set fan speed",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE"
+        },
+        {
+          "label": "Turbo",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_TURBO"
+        },
+        {
+          "label": "Auto",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_AUTO"
+        },
+        {
+          "label": "High",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_HIGH"
+        },
+        {
+          "label": "Medium",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_COMMANDS_SETFANMODE_FANMODE_MEDIUM"
+        },
+        {
+          "label": "Medium",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERFANMODE_DEFAULT_ATTRIBUTES_FANMODE_MEDIUM"
+        },
+        {
+          "label": "Power",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT"
+        },
+        {
+          "label": "Off",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_OFF"
+        },
+        {
+          "label": "On",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_ATTRIBUTES_SWITCH_ON"
+        },
+        {
+          "label": "Turn off",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_COMMANDS_OFF"
+        },
+        {
+          "label": "Turn on",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.SWITCH_DEFAULT_COMMANDS_ON"
+        },
+        {
+          "label": "Indoor temperature",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.TEMPERATUREMEASUREMENT_DEFAULT"
+        },
+        {
+          "label": "Cool",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_COOL"
+        },
+        {
+          "label": "Purify",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WIND"
+        },
+        {
+          "label": "Change Mode",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE"
+        },
+        {
+          "label": "AI comfort",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_AICOMFORT"
+        },
+        {
+          "label": "Purify",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_WIND"
+        },
+        {
+          "label": "Current mode",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT"
+        },
+        {
+          "label": "Fan",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_FAN"
+        },
+        {
+          "label": "Cool",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_COOL"
+        },
+        {
+          "label": "Dry",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_DRY"
+        },
+        {
+          "label": "Auto",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_AUTO"
+        },
+        {
+          "label": "Fan",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_FAN"
+        },
+        {
+          "label": "Dry",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_DRY"
+        },
+        {
+          "label": "AI comfort",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AICOMFORT"
+        },
+        {
+          "label": "Heat",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_HEAT"
+        },
+        {
+          "label": "Heat",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_COMMANDS_SETAIRCONDITIONERMODE_MODE_HEAT"
+        },
+        {
+          "label": "Auto",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_AUTO"
+        },
+        {
+          "label": "Set Temperature",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.THERMOSTATCOOLINGSETPOINT_DEFAULT"
+        },
+        {
+          "label": "Set Temperature",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.THERMOSTATCOOLINGSETPOINT_DEFAULT_COMMANDS_SETCOOLINGSETPOINT"
+        },
+        {
+          "label": "Updating\u2026",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_SWAP_REBOOTING"
+        },
+        {
+          "label": "Complete",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_COMPLETE"
+        },
+        {
+          "label": "Checking\u2026",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_CHECKING"
+        },
+        {
+          "label": "Update available",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_AVAILABLE"
+        },
+        {
+          "label": "Restarting\u2026",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_REBOOTING"
+        },
+        {
+          "label": "Preparing\u2026",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_PREPARING"
+        },
+        {
+          "label": "Updating {{progress.value}}%",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_UPDATE_IN_PROGRESS"
+        },
+        {
+          "label": "Purify",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.SPIMODE_DEFAULT"
+        },
+        {
+          "label": "Turn off",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.SPIMODE_DEFAULT_COMMANDS_SETSPIMODE_MODE_OFF"
+        },
+        {
+          "label": "Turn on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.SPIMODE_DEFAULT_COMMANDS_SETSPIMODE_MODE_ON"
+        },
+        {
+          "label": "Beep",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERBEEP_DEFAULT"
+        },
+        {
+          "label": "Turn Off",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERBEEP_DEFAULT_COMMANDS_OFF"
+        },
+        {
+          "label": "Turn On",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERBEEP_DEFAULT_COMMANDS_ON"
+        },
+        {
+          "label": "Air quality",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT"
+        },
+        {
+          "label": "Good",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_GOOD"
+        },
+        {
+          "label": "Normal",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_NORMAL"
+        },
+        {
+          "label": "Poor",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_POOR"
+        },
+        {
+          "label": "Very poor",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRQUALITYHEALTHCONCERN_DEFAULT_ATTRIBUTES_AIRQUALITYHEALTHCONCERN_VERYPOOR"
+        },
+        {
+          "label": "Good sleep on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_SLEEP"
+        },
+        {
+          "label": "WindFree on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_WINDFREE"
+        },
+        {
+          "label": "Dry Comfort on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_DRYCOMFORT"
+        },
+        {
+          "label": "Quiet on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_QUIET"
+        },
+        {
+          "label": "WindFree and Good sleep on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_WINDFREESLEEP"
+        },
+        {
+          "label": "Options off",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_OFF"
+        },
+        {
+          "label": "MAX (Fast) on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_SPEED"
+        },
+        {
+          "label": "Options off",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_OFF"
+        },
+        {
+          "label": "WindFree and Good sleep on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_WINDFREESLEEP"
+        },
+        {
+          "label": "Quiet on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_QUIET"
+        },
+        {
+          "label": "MAX (Fast) on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_SPEED"
+        },
+        {
+          "label": "WindFree on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_WINDFREE"
+        },
+        {
+          "label": "Good sleep on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_COMMANDS_SETACOPTIONALMODE_MODE_SLEEP"
+        },
+        {
+          "label": "Options",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT"
+        },
+        {
+          "label": "Dry Comfort on",
+          "po": "___PO_CODE_CAPABILITY.CUSTOM.AIRCONDITIONEROPTIONALMODE_DEFAULT_ATTRIBUTES_ACOPTIONALMODE_DRYCOMFORT"
+        },
+        {
+          "label": "Lighting",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERLIGHTING_DEFAULT"
+        },
+        {
+          "label": "Turn Off",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERLIGHTING_DEFAULT_COMMANDS_OFF"
+        },
+        {
+          "label": "Turn On",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.AIRCONDITIONERLIGHTING_DEFAULT_COMMANDS_ON"
+        },
+        {
+          "label": "Warm breeze",
+          "po": "___PO_CODE_CAPABILITY.SMARTTHINGS.AIRCONDITIONERMODE_DEFAULT_ATTRIBUTES_AIRCONDITIONERMODE_WARM"
+        },
+        {
+          "label": "Mode",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_BASIC_PLUS_MODE"
+        },
+        {
+          "label": "Cleaning\u2026 ",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DEVICE_CARD_CLEANING"
+        },
+        {
+          "label": "To use air quality as a condition, you must turn on the Detect air quality option in the setting of this air conditioning unit. You can turn on the option in [AI purify] on the Details screen of the device.",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DESCRIPTION_AIR_QUALITY"
+        },
+        {
+          "label": "Under central control",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DEVICE_CARD_UNDER_CENTRAL_CONTROL"
+        },
+        {
+          "label": "Fan speed",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_BASIC_PLUS_WIND_STRENGTH"
+        },
+        {
+          "label": "Current",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_CURRENT"
+        },
+        {
+          "label": "To use temperature as a condition, turn on Always-on sensor for this air conditioner by going to the device details screen.",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_DESCRIPTION_TEMPERATURE"
+        },
+        {
+          "label": "Temperature",
+          "po": "___PO_CODE_SAMSUNGELECTRONICS.DA_AC_BASIC_PLUS_TEMPERATURE"
+        },
+        {
+          "label": "Software Update",
+          "po": "___PO_CODE_CAPABILITY.SAMSUNGCE.SOFTWAREUPDATE_DEFAULT"
+        }
+      ]
+    }
+  ],
+  "manufacturerName": "Samsung Electronics",
+  "presentationId": "DA-AC-RAC-01011"
+}

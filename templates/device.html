@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SmartThings device</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.4 -apple-system, system-ui, sans-serif;
+           max-width: 820px; margin: 2em auto; padding: 0 1em; }
+    a { color: #4a90e2; }
+    h1 { margin-bottom: 0.1em; }
+    .muted { color: #888; font-size: 0.85em; }
+    .grid { display: grid; gap: 0.8em; margin-top: 1em;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 0.8em 1em; }
+    .card .lbl { font-weight: 600; margin-bottom: 0.25em; }
+    .card .cur { color: #4a90e2; font-family: ui-monospace, monospace;
+                 font-size: 0.95em; margin-bottom: 0.5em; }
+    .card .cap { color: #aaa; font-size: 0.75em; font-family: ui-monospace, monospace; }
+    .row { display: flex; gap: 0.4em; flex-wrap: wrap; align-items: center; }
+    button, select, input[type=number], input[type=text] {
+      font: inherit; padding: 0.35em 0.7em; border-radius: 6px;
+      border: 1px solid #999; background: inherit; color: inherit;
+      cursor: pointer;
+    }
+    button:hover { border-color: #4a90e2; }
+    button.primary { background: #4a90e2; color: white; border-color: #4a90e2; }
+    .status-bar { padding: 0.4em 0.8em; border-radius: 6px;
+                  background: rgba(74,144,226,0.1); margin: 1em 0;
+                  font-size: 0.85em; display: flex; justify-content: space-between; }
+    .err { background: rgba(220,53,69,0.15); color: #c00; }
+    details { margin-top: 1.5em; }
+    summary { cursor: pointer; color: #888; }
+    pre { font-size: 0.8em; background: rgba(128,128,128,0.1);
+          padding: 0.6em; border-radius: 6px; overflow: auto; max-height: 400px; }
+    .ro { list-style: none; padding: 0; }
+    .ro li { padding: 0.4em 0; border-bottom: 1px dashed #ddd; }
+    .ro .v { font-family: ui-monospace, monospace; color: #4a90e2; }
+  </style>
+</head>
+<body>
+  <p><a href="/">&larr; All devices</a></p>
+  <h1 id="title">Loading...</h1>
+  <p class="muted" id="meta"></p>
+
+  <div class="status-bar">
+    <span id="poll-status">Loading...</span>
+    <span><label><input type="checkbox" id="autopoll" checked> auto-refresh 5s</label></span>
+  </div>
+
+  <h2>Controls</h2>
+  <div class="grid" id="controls"></div>
+
+  <h2>Read-only</h2>
+  <ul class="ro" id="readonly"></ul>
+
+  <details>
+    <summary>All capabilities (incl. disabled)</summary>
+    <pre id="all-caps"></pre>
+  </details>
+
+  <details>
+    <summary>Raw <code>execute</code> command (advanced)</summary>
+    <p class="muted">Send a raw OCF execute. Example resource: <code>mode/vs/0</code></p>
+    <div class="row">
+      <input type="text" id="exec-res" placeholder="mode/vs/0" style="flex:1;">
+      <input type="text" id="exec-body" placeholder='{"x.com.samsung.da.options":["Light_On"]}' style="flex:2;">
+      <button id="exec-send">Send</button>
+    </div>
+  </details>
+
+<script>
+const DEV_ID = {{ device_id|tojson }};
+let POLL_TIMER = null;
+
+const $ = s => document.querySelector(s);
+const el = (tag, props={}, ...children) => {
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of children) e.append(c);
+  return e;
+};
+
+function setStatus(msg, isErr=false) {
+  const s = $('#poll-status');
+  s.textContent = msg;
+  s.parentElement.classList.toggle('err', isErr);
+}
+
+async function fetchJSON(url, opts={}) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error(`${url}: ${r.status} ${await r.text()}`);
+  return r.json();
+}
+
+async function sendCmd(capability, command, args=[], component='main') {
+  setStatus('Sending command...');
+  try {
+    await fetchJSON(`/api/d/${DEV_ID}/cmd`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({capability, command, arguments: args, component}),
+    });
+    setStatus('Command sent. Refreshing...');
+    await new Promise(r => setTimeout(r, 1500));
+    await refreshStatus();
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+function renderControl(c) {
+  const card = el('div', {class: 'card'});
+  card.append(el('div', {class: 'lbl'}, c.label));
+  card.append(el('div', {class: 'cur'},
+    c.current === null || c.current === undefined ? '(unset)' : String(c.current)));
+
+  const row = el('div', {class: 'row'});
+
+  if (c.control === 'buttons' && c.commands) {
+    for (const [lbl, cmd] of Object.entries(c.commands)) {
+      const btn = el('button', {
+        onclick: () => sendCmd(c.capability, cmd, [], c.component),
+      }, lbl);
+      if (String(c.current).toLowerCase() === cmd.toLowerCase()) {
+        btn.classList.add('primary');
+      }
+      row.append(btn);
+    }
+  } else if (c.control === 'select') {
+    const sel = el('select');
+    const opts = c.options || (c.current !== null ? [c.current] : []);
+    if (!opts.length) sel.append(el('option', {}, '(no options reported)'));
+    for (const o of opts) {
+      const opt = el('option', {value: o}, String(o));
+      if (String(c.current) === String(o)) opt.setAttribute('selected', '');
+      sel.append(opt);
+    }
+    const btn = el('button', {class: 'primary',
+      onclick: () => sendCmd(c.capability, c.command, [sel.value], c.component),
+    }, 'Set');
+    row.append(sel, btn);
+  } else if (c.control === 'number') {
+    const inp = el('input', {type: 'number', value: c.current ?? ''});
+    if (c.min !== null && c.min !== undefined) inp.setAttribute('min', c.min);
+    if (c.max !== null && c.max !== undefined) inp.setAttribute('max', c.max);
+    if (c.step) inp.setAttribute('step', c.step);
+    inp.style.width = '5em';
+    const btn = el('button', {class: 'primary',
+      onclick: () => sendCmd(c.capability, c.command, [Number(inp.value)], c.component),
+    }, 'Set');
+    row.append(inp, btn);
+  }
+
+  card.append(row);
+  card.append(el('div', {class: 'cap'}, `${c.component}.${c.capability}`));
+  return card;
+}
+
+function renderControls(controls) {
+  const root = $('#controls');
+  root.innerHTML = '';
+  if (!controls.length) {
+    root.append(el('div', {class: 'card muted'}, 'No writable controls detected.'));
+    return;
+  }
+  for (const c of controls) root.append(renderControl(c));
+}
+
+function renderReadonly(items) {
+  const root = $('#readonly');
+  root.innerHTML = '';
+  if (!items.length) {
+    root.append(el('li', {class: 'muted'}, '(none)'));
+    return;
+  }
+  for (const r of items) {
+    const li = el('li');
+    li.append(el('strong', {}, r.label + ': '));
+    li.append(el('span', {class: 'v'}, JSON.stringify(r.value)));
+    li.append(' ');
+    li.append(el('span', {class: 'cap'}, `(${r.capability}.${r.attr})`));
+    root.append(li);
+  }
+}
+
+async function loadFull() {
+  setStatus('Loading device...');
+  try {
+    const d = await fetchJSON(`/api/d/${DEV_ID}`);
+    $('#title').textContent = d.label || d.name || d.deviceId;
+    $('#meta').textContent = `${d.name} · ${d.type} · ${d.deviceId}`;
+    renderControls(d.controls);
+    renderReadonly(d.readonly);
+    $('#all-caps').textContent =
+      'Disabled: ' + JSON.stringify(d.disabled, null, 2) + '\n\n' +
+      JSON.stringify(d.all_capabilities, null, 2);
+    setStatus('Loaded at ' + new Date().toLocaleTimeString());
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+async function refreshStatus() {
+  if (!$('#autopoll').checked) return;
+  try {
+    const s = await fetchJSON(`/api/d/${DEV_ID}/status`);
+    renderControls(s.controls);
+    renderReadonly(s.readonly);
+    setStatus('Refreshed ' + new Date().toLocaleTimeString());
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+function startPolling() {
+  if (POLL_TIMER) clearInterval(POLL_TIMER);
+  POLL_TIMER = setInterval(refreshStatus, 5000);
+}
+
+$('#autopoll').addEventListener('change', e => {
+  if (e.target.checked) startPolling();
+  else { clearInterval(POLL_TIMER); POLL_TIMER = null; }
+});
+
+$('#exec-send').addEventListener('click', () => {
+  const res = $('#exec-res').value.trim();
+  const body = $('#exec-body').value.trim();
+  if (!res) { alert('resource required'); return; }
+  let payload;
+  try { payload = body ? JSON.parse(body) : {}; }
+  catch (e) { alert('body must be valid JSON'); return; }
+  if (!confirm(`Send execute("${res}", ${JSON.stringify(payload)})?`)) return;
+  sendCmd('execute', 'execute', [res, payload]);
+});
+
+loadFull().then(startPolling);
+</script>
+</body>
+</html>

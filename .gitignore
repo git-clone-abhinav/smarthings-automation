@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Discovery dumps may contain device IDs / room labels.
+status_before.json
+status_after.json
